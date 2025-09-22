@@ -1,0 +1,342 @@
+### Task Management API - HTTP Test File
+### Use this file in VS Code with REST Client extension or IntelliJ IDEA
+### Make sure your application is running on localhost:8081
+
+### ===========================================
+### 1. WELCOME ENDPOINT
+### ===========================================
+
+GET http://localhost:8081/
+
+### ===========================================
+### 2. CREATE TASKS (with different scenarios)
+### ===========================================
+
+### Create a normal task
+POST http://localhost:8081/api/tasks
+Content-Type: application/json
+
+{
+  "title": "Complete Project Documentation",
+  "description": "Write comprehensive documentation for the new feature",
+  "priority": "MEDIUM",
+  "dueDate": "2024-02-15T17:00:00"
+}
+
+### Create an urgent task
+POST http://localhost:8081/api/tasks
+Content-Type: application/json
+
+{
+  "title": "Fix Critical Bug in Production",
+  "description": "Resolve the authentication issue affecting users",
+  "priority": "URGENT",
+  "dueDate": "2024-01-20T10:00:00"
+}
+
+### Create a high priority task
+POST http://localhost:8081/api/tasks
+Content-Type: application/json
+
+{
+  "title": "Code Review for Pull Request #123",
+  "description": "Review the new user management feature",
+  "priority": "HIGH",
+  "dueDate": "2024-01-25T14:00:00"
+}
+
+### Create a low priority task
+POST http://localhost:8081/api/tasks
+Content-Type: application/json
+
+{
+  "title": "Update README File",
+  "description": "Add new installation instructions",
+  "priority": "LOW",
+  "dueDate": "2024-02-01T16:00:00"
+}
+
+### ===========================================
+### 3. CREATE OVERDUE TASKS (for email testing)
+### ===========================================
+
+### Create an overdue urgent task
+POST http://localhost:8081/api/tasks
+Content-Type: application/json
+
+{
+  "title": "Urgent Project Deadline",
+  "description": "Complete the project report before deadline",
+  "priority": "URGENT",
+  "dueDate": "2023-01-01T10:00:00"
+}
+
+### Create an overdue high priority task
+POST http://localhost:8081/api/tasks
+Content-Type: application/json
+
+{
+  "title": "Review Documentation",
+  "description": "Review and update project documentation",
+  "priority": "HIGH",
+  "dueDate": "2023-12-15T17:00:00"
+}
+
+### Create an overdue medium priority task
+POST http://localhost:8081/api/tasks
+Content-Type: application/json
+
+{
+  "title": "Update User Manual",
+  "description": "Update the user manual with new features",
+  "priority": "MEDIUM",
+  "dueDate": "2023-11-30T16:00:00"
+}
+
+### Create an overdue low priority task
+POST http://localhost:8081/api/tasks
+Content-Type: application/json
+
+{
+  "title": "Clean Up Old Files",
+  "description": "Remove unused files from the repository",
+  "priority": "LOW",
+  "dueDate": "2023-10-15T12:00:00"
+}
+
+### ===========================================
+### 4. GET ALL TASKS
+### ===========================================
+
+GET http://localhost:8081/api/tasks
+
+### ===========================================
+### 5. GET TASK BY ID (replace {id} with actual task ID)
+### ===========================================
+
+GET http://localhost:8081/api/tasks/1
+
+### ===========================================
+### 6. GET TASKS BY STATUS
+### ===========================================
+
+### Get pending tasks
+GET http://localhost:8081/api/tasks/status/PENDING
+
+### Get in-progress tasks
+GET http://localhost:8081/api/tasks/status/IN_PROGRESS
+
+### Get completed tasks
+GET http://localhost:8081/api/tasks/status/COMPLETED
+
+### Get cancelled tasks
+GET http://localhost:8081/api/tasks/status/CANCELLED
+
+### ===========================================
+### 7. GET TASKS BY PRIORITY
+### ===========================================
+
+### Get urgent tasks
+GET http://localhost:8081/api/tasks/priority/URGENT
+
+### Get high priority tasks
+GET http://localhost:8081/api/tasks/priority/HIGH
+
+### Get medium priority tasks
+GET http://localhost:8081/api/tasks/priority/MEDIUM
+
+### Get low priority tasks
+GET http://localhost:8081/api/tasks/priority/LOW
+
+### ===========================================
+### 8. GET OVERDUE TASKS
+### ===========================================
+
+GET http://localhost:8081/api/tasks/overdue
+
+### ===========================================
+### 9. SEARCH TASKS BY TITLE
+### ===========================================
+
+### Search for tasks containing "project"
+GET http://localhost:8081/api/tasks/search?keyword=project
+
+### Search for tasks containing "urgent"
+GET http://localhost:8081/api/tasks/search?keyword=urgent
+
+### Search for tasks containing "documentation"
+GET http://localhost:8081/api/tasks/search?keyword=documentation
+
+### ===========================================
+### 10. GET TASK STATISTICS
+### ===========================================
+
+GET http://localhost:8081/api/tasks/statistics
+
+### ===========================================
+### 11. UPDATE TASKS (replace {id} with actual task ID)
+### ===========================================
+
+### Update task to in-progress
+PUT http://localhost:8081/api/tasks/1
+Content-Type: application/json
+
+{
+  "title": "Complete Project Documentation",
+  "description": "Write comprehensive documentation for the new feature",
+  "priority": "MEDIUM",
+  "status": "IN_PROGRESS",
+  "dueDate": "2024-02-15T17:00:00"
+}
+
+### Update task to completed
+PUT http://localhost:8081/api/tasks/2
+Content-Type: application/json
+
+{
+  "title": "Fix Critical Bug in Production",
+  "description": "Resolve the authentication issue affecting users",
+  "priority": "URGENT",
+  "status": "COMPLETED",
+  "dueDate": "2024-01-20T10:00:00"
+}
+
+### Update task priority
+PUT http://localhost:8081/api/tasks/3
+Content-Type: application/json
+
+{
+  "title": "Code Review for Pull Request #123",
+  "description": "Review the new user management feature",
+  "priority": "URGENT",
+  "status": "PENDING",
+  "dueDate": "2024-01-25T14:00:00"
+}
+
+### ===========================================
+### 12. EMAIL FUNCTIONALITY - OVERDUE TASK ALERTS
+### ===========================================
+
+### Check overdue tasks and send email (default email)
+POST http://localhost:8081/api/tasks/check-overdue
+
+### Check overdue tasks and send email to specific address
+POST http://localhost:8081/api/tasks/check-overdue?email=sanskritimishra0712@gmail.com
+
+### Check overdue tasks and send email to another address
+POST http://localhost:8081/api/tasks/check-overdue?email=test@example.com
+
+### ===========================================
+### 13. DELETE TASKS (replace {id} with actual task ID)
+### ===========================================
+
+### Delete a task
+DELETE http://localhost:8081/api/tasks/1
+
+### Delete another task
+DELETE http://localhost:8081/api/tasks/2
+
+### ===========================================
+### 14. COMPLETE TESTING WORKFLOW
+### ===========================================
+
+### Step 1: Create some overdue tasks first
+POST http://localhost:8081/api/tasks
+Content-Type: application/json
+
+{
+  "title": "Test Overdue Task 1",
+  "description": "This is a test overdue task",
+  "priority": "URGENT",
+  "dueDate": "2023-01-01T10:00:00"
+}
+
+###
+
+POST http://localhost:8081/api/tasks
+Content-Type: application/json
+
+{
+  "title": "Test Overdue Task 2",
+  "description": "Another test overdue task",
+  "priority": "HIGH",
+  "dueDate": "2023-12-15T17:00:00"
+}
+
+###
+
+### Step 2: Check overdue tasks
+GET http://localhost:8081/api/tasks/overdue
+
+###
+
+### Step 3: Send email notification
+POST http://localhost:8081/api/tasks/check-overdue?email=sanskritimishra0712@gmail.com
+
+###
+
+### Step 4: Check task statistics
+GET http://localhost:8081/api/tasks/statistics
+
+###
+
+### ===========================================
+### 15. ERROR TESTING
+### ===========================================
+
+### Try to get non-existent task
+GET http://localhost:8081/api/tasks/999
+
+###
+
+### Try to create task with invalid data
+POST http://localhost:8081/api/tasks
+Content-Type: application/json
+
+{
+  "title": "A",
+  "description": "This title is too short",
+  "priority": "INVALID"
+}
+
+###
+
+### Try to update non-existent task
+PUT http://localhost:8081/api/tasks/999
+Content-Type: application/json
+
+{
+  "title": "Non-existent Task",
+  "description": "This task doesn't exist",
+  "priority": "MEDIUM"
+}
+
+###
+
+### Try to delete non-existent task
+DELETE http://localhost:8081/api/tasks/999
+
+###
+
+### ===========================================
+### 16. H2 DATABASE CONSOLE
+### ===========================================
+
+### Access H2 Database Console (open in browser)
+### URL: http://localhost:8081/h2-console
+### JDBC URL: jdbc:h2:mem:taskdb
+### Username: sa
+### Password: password
+
+### ===========================================
+### USAGE INSTRUCTIONS:
+### ===========================================
+### 1. Install REST Client extension in VS Code or use IntelliJ IDEA
+### 2. Start your Spring Boot application: mvn spring-boot:run
+### 3. Click "Send Request" above any HTTP request
+### 4. For email testing, make sure to create overdue tasks first
+### 5. Check your email (sanskritimishra0712@gmail.com) for notifications
+### 6. Use the H2 console to view database directly
+### ===========================================
+
+
